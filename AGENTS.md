@@ -34,9 +34,10 @@ new formula only when explicitly asked, and give it its own `update-formula-<nam
 ## Updating a formula for a new release
 
 Normally the per-formula `update-formula*.yml` workflow does this automatically:
-it polls the upstream repo for a release whose `macos-universal` and Linux archives
-both exist, downloads them, computes SHA256, rewrites `url`/`sha256` in the formula
-and the version cell in `README.md`, and commits as `<formula> <VERSION>`.
+it polls the upstream repo for a release with both binary archives, downloads them,
+computes SHA256, rewrites `url`/`sha256` in the formula
+and the version cell in `README.md`, and commits as `<formula> <VERSION>`. The ShipIt updater
+waits for the release checksum manifest and verifies both hashes before updating.
 
 To do it by hand (`<name>` is `shipit` or `app-store-connect-mcp`):
 
