@@ -53,15 +53,24 @@ jobs:
                         .assets[];
                         .name == ("shipit-" + $release.tag_name + "-linux-static.tar.gz")
                       )
+                      and any(
+                        .assets[];
+                        .name == ("shipit-" + $release.tag_name + "-checksums.txt")
+                      )
                     )
                 ][0].tag_name // empty
               '
             )"
 
             if [ -z "$version" ]; then
-              echo "::error::No upstream release has both required binary archives."
+              echo "::error::No upstream release has both binary archives and the checksum manifest."
               exit 1
             fi
+          fi
+
+          if [[ ! "$version" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
+            echo "::error::ShipIt requires a bare semantic version."
+            exit 1
           fi
 
           current="$(ruby -e 'content = File.read("Formula/shipit.rb"); puts content[%r{releases/download/([^/]+)/shipit-}, 1] || ""')"
@@ -82,23 +91,28 @@ jobs:
         run: |
           set -euo pipefail
 
-          macos_url="https://github.com/ShipItSwifty/shipitswifty/releases/download/$VERSION/shipit-$VERSION-macos-universal.tar.gz"
-          linux_url="https://github.com/ShipItSwifty/shipitswifty/releases/download/$VERSION/shipit-$VERSION-linux-static.tar.gz"
+          release_url="https://github.com/ShipItSwifty/shipitswifty/releases/download/$VERSION"
+          macos_archive="shipit-$VERSION-macos-universal.tar.gz"
+          linux_archive="shipit-$VERSION-linux-static.tar.gz"
+          checksum_manifest="shipit-$VERSION-checksums.txt"
+          archive_dir="$(mktemp -d)"
+          trap 'rm -rf "$archive_dir"' EXIT
 
-          curl -fsSL -o shipit-macos.tar.gz "$macos_url"
-          curl -fsSL -o shipit-linux.tar.gz "$linux_url"
+          for asset in "$macos_archive" "$linux_archive" "$checksum_manifest"; do
+            curl -fsSL --retry 3 -o "$archive_dir/$asset" "$release_url/$asset"
+          done
 
-          export MACOS_URL="$macos_url"
-          export LINUX_URL="$linux_url"
-          MACOS_SHA256="$(shasum -a 256 shipit-macos.tar.gz | cut -d ' ' -f 1)"
-          export MACOS_SHA256
-          LINUX_SHA256="$(shasum -a 256 shipit-linux.tar.gz | cut -d ' ' -f 1)"
-          export LINUX_SHA256
+          MACOS_SHA256="$(sha256sum "$archive_dir/$macos_archive" | cut -d ' ' -f 1)"
+          LINUX_SHA256="$(sha256sum "$archive_dir/$linux_archive" | cut -d ' ' -f 1)"
+          export MACOS_SHA256 LINUX_SHA256
+          if ! grep -Fxq "$MACOS_SHA256  $macos_archive" "$archive_dir/$checksum_manifest" ||
+             ! grep -Fxq "$LINUX_SHA256  $linux_archive" "$archive_dir/$checksum_manifest"; then
+            echo "::error::ShipIt release archives do not match the published checksums."
+            exit 1
+          fi
 
           ruby <<'RUBY'
           version    = ENV.fetch("VERSION")
-          macos_url  = ENV.fetch("MACOS_URL")
-          linux_url  = ENV.fetch("LINUX_URL")
           macos_sha  = ENV.fetch("MACOS_SHA256")
           linux_sha  = ENV.fetch("LINUX_SHA256")
 
@@ -112,6 +126,7 @@ jobs:
           formula.gsub!(/(on_macos do\n\s+url "[^"]+"\n\s+sha256 ")[^"]+/, "\\1#{macos_sha}")
           formula.gsub!(/(on_linux do\n\s+url "[^"]+"\n\s+sha256 ")[^"]+/, "\\1#{linux_sha}")
 
+          formula.sub!(/^  bottle do\n.*?^  end\n\n?/m, "")
           File.write(formula_path, formula)
 
           readme_path = "README.md"
