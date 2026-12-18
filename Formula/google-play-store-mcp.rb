@@ -17,6 +17,10 @@ class GooglePlayStoreMcp < Formula
     end
   end
 
+  on_macos do
+    depends_on macos: :tahoe
+  end
+
   def install
     bin.install "google-play-store-mcp"
   end

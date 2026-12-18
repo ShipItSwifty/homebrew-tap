@@ -17,6 +17,10 @@ class AppStoreConnectMcp < Formula
     end
   end
 
+  on_macos do
+    depends_on macos: :tahoe
+  end
+
   def install
     bin.install "app-store-connect-mcp"
   end
