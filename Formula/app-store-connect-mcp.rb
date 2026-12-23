@@ -7,13 +7,13 @@ class AppStoreConnectMcp < Formula
 
   stable do
     on_macos do
-      url "https://github.com/ShipItSwifty/app-store-connect-mcp/releases/download/0.5.0/app-store-connect-mcp-0.5.0-macos-universal.tar.gz"
-      sha256 "ffe97d6efe6240442a88231bb67497fc03c8d2eb7badf3df06e3ee5816edf587"
+      url "https://github.com/ShipItSwifty/app-store-connect-mcp/releases/download/0.5.1/app-store-connect-mcp-0.5.1-macos-universal.tar.gz"
+      sha256 "e819aadbb72b8644c36068aa8fb6913993ebafda7c9fee0b5b9a43541429c93a"
     end
 
     on_linux do
-      url "https://github.com/ShipItSwifty/app-store-connect-mcp/releases/download/0.5.0/app-store-connect-mcp-0.5.0-linux-x86_64.tar.gz"
-      sha256 "0bb28a771a0fcbc19cacba14c885b2a9e3080b477d2d9ee22a8390156e6c01bf"
+      url "https://github.com/ShipItSwifty/app-store-connect-mcp/releases/download/0.5.1/app-store-connect-mcp-0.5.1-linux-x86_64.tar.gz"
+      sha256 "ebb63712dcd1e0b13a744307e61ca11917fa08645153a6927e9330f55cf878b6"
     end
   end
 
