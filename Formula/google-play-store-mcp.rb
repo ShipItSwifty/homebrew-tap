@@ -7,13 +7,13 @@ class GooglePlayStoreMcp < Formula
 
   stable do
     on_macos do
-      url "https://github.com/ShipItSwifty/google-play-store-mcp/releases/download/0.5.1/google-play-store-mcp-0.5.1-macos-universal.tar.gz"
-      sha256 "8e86a3f7ed14560eb7402cf4b5ed7f2bf608b9b6e88b789b7c0666313c63da17"
+      url "https://github.com/ShipItSwifty/google-play-store-mcp/releases/download/0.5.2/google-play-store-mcp-0.5.2-macos-universal.tar.gz"
+      sha256 "1cfd7e9a3d2b7f6e1c73ea0efe69f951f89f4ea6ac64a261eb21d7f5ab42150d"
     end
 
     on_linux do
-      url "https://github.com/ShipItSwifty/google-play-store-mcp/releases/download/0.5.1/google-play-store-mcp-0.5.1-linux-x86_64.tar.gz"
-      sha256 "05fb2956670e36c13771f24af08b5754acce46511550713ddd15c17de4a888b9"
+      url "https://github.com/ShipItSwifty/google-play-store-mcp/releases/download/0.5.2/google-play-store-mcp-0.5.2-linux-x86_64.tar.gz"
+      sha256 "bb26869f27a2eb8eeb4d1dbf15cbb690d5b10087facea823087fb7d42a4e99da"
     end
   end
 
