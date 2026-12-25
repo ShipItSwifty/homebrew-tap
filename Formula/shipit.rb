@@ -7,13 +7,13 @@ class Shipit < Formula
 
   stable do
     on_macos do
-      url "https://github.com/ShipItSwifty/shipitswifty/releases/download/0.7.0/shipit-0.7.0-macos-universal.tar.gz"
-      sha256 "c89723ed423938f10707a16d09ddf5aabd63694713052d5c8af12cc1362174cc"
+      url "https://github.com/ShipItSwifty/shipitswifty/releases/download/0.8.0/shipit-0.8.0-macos-universal.tar.gz"
+      sha256 "5d3d0d88d379158ca087ee7043faca9d81a6b77e3a465b2336eb59c9abd1c88f"
     end
 
     on_linux do
-      url "https://github.com/ShipItSwifty/shipitswifty/releases/download/0.7.0/shipit-0.7.0-linux-static.tar.gz"
-      sha256 "3d169b035e4c3a12fae8b7f73884be0e99df5566881fd0d01f9520cf215ed53b"
+      url "https://github.com/ShipItSwifty/shipitswifty/releases/download/0.8.0/shipit-0.8.0-linux-static.tar.gz"
+      sha256 "9ed66e45ae9b777b4370df6f4257a82ada5ef5f4a2e49e56f536ed15f5bbab12"
     end
   end
 
